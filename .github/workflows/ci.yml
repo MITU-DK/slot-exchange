@@ -1,0 +1,44 @@
+name: Slot Exchange checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PG_BIN: /usr/lib/postgresql/16/bin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install dependencies
+        run: |
+          if ! test -x "$PG_BIN/initdb"; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-16
+          fi
+          python -m pip install -r backend/requirements-test.txt
+          npm ci --prefix frontend
+          cd frontend
+          npx playwright install --with-deps chromium
+      - name: Backend and standalone PostgreSQL
+        run: python -m pytest -q backend/tests
+      - name: Compare planner results and record timings
+        run: |
+          python -m backend.benchmark --compare --repeats 30 > "$RUNNER_TEMP/planner.json"
+          cat "$RUNNER_TEMP/planner.json"
+      - name: Frontend build and DOM tests against FastAPI
+        run: |
+          python -m uvicorn backend.app.main:app --port 8000 &
+          api_pid=$!
+          trap 'kill "$api_pid" || true' EXIT
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/openapi.json > /dev/null
+          npm test --prefix frontend
+      - name: Check HTTPS, concurrent exchanges, browser workflows and backup recovery
+        run: bash deploy/verify.sh
