@@ -8,7 +8,6 @@ from sqlalchemy import Connection, text
 from .cycles import find_cycles
 from .incremental import match_round
 from .planner import Plans
-from .bounded import live_plans
 from .market import supported_cycles
 from .preferences import User, database
 from .rounds import Participant
@@ -98,10 +97,6 @@ class Summary(BaseModel):
     greedy_count: int
     greedy_slot_cycles: list[list[str]] | None
     slot_cycles: list[list[str]]
-
-
-def snapshot(rows: list[Participant], supported: set[tuple[str, ...]] | None = None) -> dict:
-    return serialize_plan(rows, live_plans(rows, supported or set()))
 
 
 def serialize_plan(rows: list[Participant], plans: Plans) -> dict:

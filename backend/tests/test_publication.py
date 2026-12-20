@@ -9,9 +9,14 @@ from backend.app import publication
 from backend.app.auth import current_user
 from backend.app.main import app
 from backend.app.preferences import PERSONAL
-from backend.app.publication import FREEZE, PUBLISH, snapshot
+from backend.app.bounded import live_plans
+from backend.app.publication import FREEZE, PUBLISH, serialize_plan
 
 RID = UUID(int=42)
+
+
+def snapshot(rows):
+    return serialize_plan(rows, live_plans(rows, set()))
 
 
 def sql(statement, **params) -> str:
