@@ -64,7 +64,8 @@ test("HTTPS responses protect private pages and reject anonymous campus requests
   expect(response.headers()["www-authenticate"]).toBe("Bearer")
   expect(response.headers()["x-content-type-options"]).toBe("nosniff")
   expect(response.headers()["content-security-policy"]).toContain("frame-ancestors 'none'")
-  expect(response.headers()["referrer-policy"]).toBe("no-referrer")
+  // Google's sign-in button reads the site origin from the referrer. "no-referrer" makes it answer "origin not allowed".
+  expect(response.headers()["referrer-policy"]).toBe("strict-origin-when-cross-origin")
   expect((await request.get("/api/rounds")).status()).toBe(401)
 })
 
