@@ -1,0 +1,98 @@
+.topbar, .brand, nav, .intro, .scenario, .timetable, .roster li {
+  display: flex;
+  align-items: center;
+}
+.topbar, .intro, .scenario { justify-content: space-between }
+header a { color: inherit; text-decoration: none }
+nav { gap: 30px; font-size: 14px; font-weight: 600 }
+nav a { padding: 9px 0 }
+nav a:hover, nav [aria-current] { color: var(--blue) }
+.login { border: 1px solid #cdd4de; border-radius: 6px; padding: 8px 18px }
+.home { padding: 0 0 60px }
+.intro { padding: 76px 0; gap: 4% }
+.pitch { flex: 1 }
+.pitch h1 { font-size: clamp(42px, 5.1vw, 68px); letter-spacing: -.055em; line-height: 1.025 }
+.pitch p { font-size: 18px; margin: 24px 0 30px; max-width: 425px }
+.primary {
+  display: inline-flex; align-items: center; gap: 22px;
+  background: var(--blue); color: white; padding: 14px 20px; border-radius: 7px;
+  text-decoration: none; font-weight: 600;
+}
+.primary:hover { background: #173aad }
+.demo-paths { display: flex; gap: 12px; flex-wrap: wrap }
+.demo-paths a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; gap: 12px; font-size: 16px; font-weight: 600; text-decoration: none }
+.organizer-demo { color: #173758; background: white; border: 1px solid #abbace; border-radius: 7px }
+.organizer-demo:hover { border-color: var(--blue); color: var(--blue) }
+.pitch small { display: block; margin-top: 12px; color: var(--muted); font-size: 14px }
+.existing-round { display: inline-block; margin-top: 18px; padding-block: 8px; font-size: 15px; color: #173aad; text-underline-offset: 4px }
+.rotation button:focus-visible { outline-color: #ffcf83 }
+@media (max-width: 460px) {
+  .demo-paths { display: grid; gap: 8px }
+  .pitch small { font-size: 13px }
+  .existing-round { font-size: 14px }
+}
+.rotation {
+  width: 49%; padding: 28px 32px; color: white; border-radius: 14px;
+  background-color: #152c52;
+  background-image: radial-gradient(#ffffff21 .9px, transparent 1px);
+  background-size: 16px 16px;
+}
+.scenario { gap: 12px; flex-wrap: wrap }
+.scenario h2 { font-size: 19px }
+.scenario div { background: #0b1e3b; padding: 4px; border-radius: 8px }
+.scenario button { color: #dbe8ff; font-size: 13px; min-height: 34px }
+.scenario button:hover { background: #284477 }
+.scenario [aria-pressed=true], .scenario [aria-pressed=true]:hover { background: white; color: #142333 }
+.timetable { margin: 30px 0 18px; align-items: end }
+.roster { width: 34% }
+.roster h3 { font-size: 13px; font-weight: 500; color: #c3d4f4; margin-bottom: 6px }
+.roster li { height: 72px; background: #152c52; border-block: 9px solid transparent; background-clip: padding-box }
+.roster li > * { display: flex; align-items: center; height: 100%; flex: 1; justify-content: center; font-size: 15px }
+.roster time { background: #fff; color: #142333; font-variant-numeric: tabular-nums; border-radius: 6px 0 0 6px }
+.person-0 { color: #8bf0d0 }
+.person-1 { color: #ffbd8e }
+.person-2 { color: #bbbcff }
+.student { background: currentColor; border-radius: 0 6px 6px 0; font-weight: 700; -webkit-text-fill-color: #142333 }
+.timetable svg { width: 32%; height: 216px; fill: none }
+.rotation p { color: #e5efff; font-size: 15px; min-height: 3.1em }
+#how { border-top: 1px solid #cfd6e1; padding-top: 32px }
+#how h2 { font-size: 28px }
+#how ol { display: flex; gap: 5%; margin-top: 24px; counter-reset: step }
+#how li { flex: 1; counter-increment: step }
+#how h3 { font-size: 18px; letter-spacing: -.02em }
+#how h3::before { content: counter(step, decimal-leading-zero); color: var(--blue); font: 600 14px monospace; margin-right: 12px }
+#how p { font-size: 15px; margin-top: 8px }
+.account .panel > [role=status] { margin: 16px 0 24px }
+@media (max-width: 1060px) {
+  .rotation { padding: 22px 18px; width: 51% }
+  .scenario h2 { font-size: 17px }
+  .roster li > * { font-size: 13px }
+  .pitch p { font-size: 16px }
+}
+@media (max-width: 880px) {
+  .intro, #how ol { display: block }
+  .intro { padding: 38px 0 }
+  .pitch h1 { font-size: clamp(36px, 9.5vw, 58px) }
+  .pitch p { margin: 18px 0 22px; max-width: 490px }
+  .rotation { width: 100%; margin-top: 36px }
+  #how li + li { margin-top: 24px }
+  nav { gap: 16px }
+}
+@media (max-width: 560px) {
+  .guide { display: none }
+  .login { padding: 7px 10px }
+  .rotation { padding: 18px 12px }
+  .scenario { display: block }
+  .scenario div { display: flex; margin-top: 12px }
+  .scenario button { flex: 1; min-height: 44px; padding-inline: 5px }
+  .timetable { margin: 20px 0 10px }
+  .roster { width: 38% }
+  .roster li { height: 60px }
+  .roster li > * { font-size: 12px }
+  .timetable svg { width: 24%; height: 180px }
+  .primary { padding: 12px 14px; gap: 12px; font-size: 15px }
+
+}
+@media (max-width: 365px) {
+  .pitch small { display: block; margin: 10px 0 0 }
+}

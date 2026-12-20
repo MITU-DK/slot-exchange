@@ -1,0 +1,103 @@
+.participant .assignment {
+  background: #152c52;
+  color: white;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  border-radius: 9px;
+}
+.assignment h2 { font-size: 15px; color: #c4d7ef; letter-spacing: 0; font-weight: 500 }
+.transfer, .choice-actions, .selection-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.transfer { margin-top: 10px; font-weight: 650; font-size: 19px }
+.transfer div + span, .transfer div:last-child:not(:first-child) { color: var(--mint) }
+.participant .choices { padding-top: 6px }
+.account .bulk-choices button[aria-disabled=true] { color: var(--muted); background: #f5f6f8; cursor: default }
+.slot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 6px }
+.account .slot-grid label {
+  height: auto; min-height: 50px; padding: 12px 14px; border: 1px solid #ccd4df;
+  border-radius: 7px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.slot-grid input { flex-shrink: 0 }
+.account .slot-grid label:has(:checked) { background: #eff3ff; border-color: var(--blue); color: var(--blue) }
+.selection-count { justify-content: space-between; min-height: 44px; color: var(--muted); font-size: 14px }
+.selection-count button { border: 0 }
+.choice-actions { margin: 12px 0; border-top: 1px solid var(--rule); padding-top: 18px }
+.participant > .decision-feedback, .participant > [role], .participant > button, .locked { margin-top: 16px }
+.participant [role=status], .participant .decision-feedback[data-error=false] { color: #145742; font-weight: 600 }
+.locked li { padding: 10px 0; border-bottom: 1px solid var(--rule) }
+@media (max-width: 560px) {
+  .participant .assignment { padding: 16px }
+  .transfer { display: block; font-size: 17px }
+  .transfer span { display: none }
+  .slot-grid { grid-template-columns: 1fr }
+}
+.bulk-choices { display: flex; gap: 8px; margin: 12px 0 0 }
+.bulk-choices + .slot-grid { margin-top: 10px }
+.account .bulk-choices button { min-height: 36px; font-size: 13px }
+.participant .vote-review { margin: 16px 0; padding: 18px; background: #f2f5fb; border-radius: 8px }
+.vote-review p { margin-top: 6px; font-size: 16px }
+.vote-review .choice-actions { margin-bottom: 0; justify-content: flex-end }
+.vote-review .decline { color: white; background: #a02f26 }
+.slot-grid label { min-width: 0 }
+.participant fieldset { min-inline-size: 0 }
+.ranking { margin: 12px 0; font-size: 14px }
+.ranking p { margin: 10px 0 }
+.ranking ol { padding: 0; list-style: none }
+.ranking li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule) }
+.ranking li span { margin-right: auto; overflow-wrap: anywhere }
+.ranking li button { min-width: 42px; padding: 6px }
+.market { margin-top: 20px; border-top: 1px solid var(--rule); padding-top: 16px; overflow-wrap: anywhere }
+.market summary { color: var(--blue); font-weight: 600; cursor: pointer }
+.market p, .market h3 { margin-block: 10px; font-size: 15px }
+.market button { white-space: normal; margin: 4px 6px 4px 0 }
+.market article { margin: 12px 0; padding: 12px 0; border-block: 1px solid var(--rule) }
+.participant .unmatched { margin-block: 20px; padding-block: 16px; border-block: 1px solid var(--rule) }
+.participant .unmatched p { margin: 8px 0 0; max-width: 62ch; color: var(--muted); font-weight: 400 }
+
+.student-round h1 { font-size: clamp(23px, 4vw, 30px); margin-bottom: 6px }
+.student-round .round-context { margin-bottom: 18px }
+.student-round .assignment { margin: 14px 0 0; background: #142c47; padding: 20px }
+.student-round .transfer { margin: 0; gap: 18px; align-items: start; font-variant-numeric: tabular-nums }
+.student-round .transfer > div { flex: 1 1 0; min-width: 0 }
+.student-round .transfer strong { font-size: 18px; font-weight: 600 }
+.student-round .transfer .slot-time { color: #d3dfed }
+.time-shift { color: #a3f1d8; margin-top: 14px; padding-top: 12px; border-top: 1px solid #42607e }
+.round-deadline { margin: 12px 0 20px; display: flex; flex-wrap: wrap; gap: 4px 14px }
+.round-deadline strong { color: #142333 }
+.student-round .lab-dates { margin-top: 8px; font-size: 14px }
+.lab-dates summary { padding-block: 10px; cursor: pointer; color: var(--blue); font-weight: 600 }
+.lab-dates > div { padding: 12px 0; border-bottom: 1px solid var(--rule) }
+.student-round legend { color: #142333; font-size: 19px; letter-spacing: -.02em }
+.student-round .slot-grid label { min-height: 58px; padding: 14px }
+.student-round .slot-grid label:has(:disabled) { background: #f5f6f8; color: var(--muted); cursor: default }
+.student-round .slot-grid label:has(:checked) { box-shadow: inset 3px 0 var(--blue) }
+.student-round .slot-grid .slot-time { font-size: 13px; font-weight: 400; color: #465770 }
+.student-round .ranking { border-top: 1px solid var(--rule); padding-top: 12px }
+.student-round .ranking [aria-pressed=true] { background: #eff3ff; border-color: var(--blue) }
+.student-round .choice-actions { margin: 0 0 10px; padding-top: 14px }
+.student-round .response-actions p { margin-block: 6px 16px; max-width: 58ch }
+.student-round .response-actions .choice-actions { border: 0; padding: 0 }
+.student-round .vote-review .choice-actions { margin: 14px 0 0 }
+.student-round .vote-review p { font-size: 15px }
+.student-round .vote-review button:not(.primary, .decline) { background: white }
+.student-round .vote-review .decline:hover { background: #7d2420 }
+.student-round .choice-actions button { min-height: 46px }
+@media (max-width: 560px) {
+  .student-round .transfer > div + span + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid #42607e }
+  .student-round .transfer strong { font-size: 16px }
+  .student-round .choice-actions { gap: 8px }
+  .student-round .choice-actions button { flex: 1 1 112px; justify-content: center; padding: 8px }
+}
+
+.skip-choices { display: inline-block; padding: 10px 0; font-weight: 600; font-size: 14px }
+.choices :is(#choice-summary, .ranking li span), .decision-feedback { scroll-margin-block: 24px }
+.participant .decision-feedback[data-error=true] {
+  color: #843417;
+  margin-top: 12px; padding: 12px 14px; background: #fff4ec;
+  border-left: 3px solid #aa4220; font-size: 15px;
+}
+.participant h2.decision-feedback { font-size: 16px; letter-spacing: normal }

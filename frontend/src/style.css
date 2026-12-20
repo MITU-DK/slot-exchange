@@ -1,0 +1,131 @@
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/utilities.css";
+
+:root {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: #142333;
+  background: #f5f6f8;
+  --rule: #dee3ea;
+  --blue: #264cda;
+  --muted: #56657a;
+  --mint: #92f1cf;
+}
+body { margin: 0 }
+.wrap { width: 92%; max-width: 1160px; margin: 0 auto }
+header { background: white; border-bottom: 1px solid var(--rule); padding: 16px 0 }
+header svg, a { color: var(--blue) }
+header b { margin-left: 10px; font-size: 20px; letter-spacing: -.7px }
+button {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; cursor: pointer; min-height: 36px;
+  color: var(--blue); border-radius: 6px; padding: 0 10px; background: transparent;
+  border: 1px solid transparent;
+}
+button svg { margin-right: 7px }
+button:hover { background: #edf2ff }
+.schedule > .heading:first-child button { border-color: #d5dce6; color: #223248 }
+:focus-visible, td input:focus + span { outline: 3px solid #ed8e27; outline-offset: 3px }
+main { padding: 42px 0 }
+h1 { font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -.045em }
+p, .actions { color: var(--muted); font-size: 14px; line-height: 1.55 }
+main > p { margin-top: 9px; font-size: 16px }
+.workspace { display: flex; margin-top: 30px; border-radius: 14px; overflow: hidden; background: white; box-shadow: 0 2px 6px #1423330a, 0 0 0 1px #14233316 }
+.panel { min-width: 0; padding: 26px }
+.schedule { width: 59% }
+.heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap }
+h2 { font-size: 21px; font-weight: 700; letter-spacing: -.035em }
+.schedule > p { margin: 6px 0 20px }
+table { table-layout: fixed; width: 100%; text-align: center; font-variant-numeric: tabular-nums }
+th, td { padding: 0; border-bottom: 1px solid var(--rule); font-size: 14px }
+th:first-child { width: 22%; text-align: left; padding-left: 12px }
+thead th { background: #f5f7fa; padding: 9px 0 }
+thead span { display: block; font-size: 12px; font-weight: 400; color: var(--muted) }
+tbody th b { display: inline-block; width: 29px; line-height: 29px; text-align: center; background: #edf0f5; border-radius: 50% }
+tbody th span { color: var(--muted); font-weight: 400; margin-left: 10px }
+tbody tr:hover, tbody tr:focus-within { background: #f3f6ff }
+tbody tr:hover b, tbody tr:focus-within b { color: white; background: var(--blue) }
+.own { color: #8795a9; font-size: 19px }
+label { display: flex; align-items: center; cursor: pointer; height: 54px }
+td label { position: relative; justify-content: center; height: 58px }
+td label:hover { background: #e1e8ff }
+input { width: 21px; height: 21px; accent-color: var(--blue); cursor: pointer }
+td input { position: absolute; opacity: 0 }
+td label span { width: 22px; height: 22px; border: 1.5px solid #92a1b6; border-radius: 5px; background: white }
+td input:checked + span { background: var(--blue); border-color: var(--blue) }
+td input:checked + span::after {
+  content: ""; display: block; width: 7px; height: 12px; margin: 2px auto;
+  border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.actions { margin-top: 14px }
+.actions button { margin-right: -10px }
+.results { width: 41%; background: #142333; color: white; display: flex; flex-direction: column }
+.results p { color: #bdcada }
+.results button { color: white; border-color: #576676 }
+.results button:hover { background: #334659 }
+.results [role=alert] p { margin: 12px 0 }
+.plan { color: #d1deee; margin-top: 19px; border-top: 1px solid #384656; padding-top: 18px }
+.plan + .plan, .summary b { color: var(--mint) }
+h3 { font-size: 16px; font-weight: 600 }
+strong { font-size: 14px; font-weight: 500 }
+.diagram { display: flex; justify-content: center; margin-top: 12px }
+.diagram svg { width: 50%; max-width: 165px; min-width: 0; height: 80px }
+.diagram svg + svg { margin-left: 5% }
+.plan + .plan .diagram svg { height: 128px }
+.moves, .empty { margin: 14px 0; font-size: 15px; line-height: 1.8 }
+.moves .active { font-weight: 700; text-decoration: underline }
+.legend { text-align: center; font-size: 13px; margin: 10px 0 18px }
+.summary { border-top: 1px solid #384656; padding-top: 18px; margin-top: auto }
+.summary p { margin-top: 4px }
+.account { max-width: 640px; overflow-wrap: anywhere }
+.account > * + *, .account fieldset, .account .heading { margin-top: 20px }
+.account .panel { background: white; border: 1px solid var(--rule); border-radius: 12px }
+.account label { gap: 12px; border-bottom: 1px solid var(--rule) }
+.account legend { font-weight: 600 }
+.account button { border-color: var(--rule); min-height: 44px }
+.account button:disabled { color: var(--muted); cursor: default; background: #f5f6f8 }
+.account [role="alert"] { color: #983d1e }
+@media (max-width: 1040px) {
+  .panel { padding: 19px }
+  th:first-child { padding-left: 5px }
+  tbody th span { margin-left: 5px }
+}
+@media (max-width: 880px) {
+  main { padding: 26px 0 }
+  h1 { font-size: 30px }
+  .workspace { display: block; margin-top: 20px }
+  .schedule, .results { width: 100% }
+  .wrap { max-width: 640px }
+  td label { height: 46px }
+  .summary { order: -1; border: 0; padding: 0; margin: 0 0 18px }
+}
+@media (max-width: 560px) {
+  header { padding: 10px 0 }
+  header svg { width: 25px }
+  header b, h2 { font-size: 18px }
+  button { font-size: 13px; padding: 0 7px }
+  main > p, .actions, .schedule p { font-size: 13px }
+  .panel { padding: 14px }
+  .schedule > p { margin-bottom: 14px }
+  th:first-child { padding-left: 0; text-align: center; width: 18% }
+  thead th, thead span { font-size: 11px }
+  thead th:first-child span { display: none }
+  tbody th b { width: auto; line-height: 16px; background: transparent }
+  tbody th span { display: block; margin: 0; font-size: 11px }
+  tbody tr:hover b, tbody tr:focus-within b { background: transparent; color: var(--blue) }
+  .actions { margin-top: 6px }
+  .actions button { margin-right: -6px }
+  .plan + .plan .diagram svg { height: 108px }
+}
+@media (max-width: 365px) {
+  .panel { padding: 10px }
+  header b { font-size: 16px; margin-left: 5px }
+  h1 { font-size: 26px }
+  thead th { font-size: 10px }
+}
+@media (forced-colors: active) {
+  td input { opacity: 1 }
+  td label span { display: none }
+}
+.skip-link { position: absolute; top: 0; left: 1rem; z-index: 10; transform: translateY(-140%); background: white; padding: 12px }
+.skip-link:focus { transform: translateY(5px) }
+main:focus { outline: none }

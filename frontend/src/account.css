@@ -1,0 +1,185 @@
+.account { max-width: 760px }
+.account .heading:first-child { margin: 0 }
+.account h1 { font-size: clamp(26px, 5vw, 34px) }
+.account .heading { gap: 10px }
+.account .login-panel { max-width: 490px; margin: 5vh auto; padding: 32px }
+.login-panel > * + * { margin-top: 20px }
+.login-panel a, .first-round a { display: inline-block; font-size: 14px }
+.first-round, .rounds > ul > li {
+  margin-top: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.first-round p, .roster-id p { margin: 8px 0 16px; max-width: 55ch }
+.rounds > ul > li, .round-links { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+.rounds h3 span { font: 13px monospace; color: var(--muted); margin-left: 6px }
+.rounds > ul > li p { margin-top: 5px }
+.round-links a { font-size: 14px; font-weight: 600 }
+.roster-id .heading { background: #f2f5fb; padding: 10px 14px; border-radius: 6px }
+.roster-id code { user-select: all; font-size: 15px }
+.roster-id button { background: white }
+.roster-id [role=status]:not(:empty) { margin-top: 10px; font-size: 14px }
+@media (max-width: 560px) {
+  .account .login-panel { padding: 20px }
+  .account .panel { padding: 16px }
+}
+
+.account .primary { padding: 10px 16px; font-size: 14px }
+.rounds .primary { margin-left: auto }
+.account .create-round label {
+  display: block; height: auto; border: 0; color: #223248;
+  font-size: 14px; font-weight: 600; min-width: 0;
+}
+.create-round input {
+  display: block; width: 100%; min-width: 0; height: 44px;
+  background: white; cursor: text; color: #142333; font-weight: 400;
+  border: 1px solid #afbbcc; border-radius: 6px; padding: 8px 10px; font-size: 16px;
+}
+.create-round label input { margin-top: 6px }
+.dates, .entry, .roster-list > div {
+  display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.dates { margin: 18px 0 8px }
+.create-round fieldset { border-block: 1px solid var(--rule); padding: 20px 0 }
+.create-round legend { font-size: 18px; padding-right: 12px }
+.create-round input[type=file] { margin: 12px 0 18px; cursor: pointer; font-size: 14px; border-style: dashed }
+.create-round input::file-selector-button { color: var(--blue); font-weight: 600; margin-right: 12px }
+.entry { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 44px; margin-bottom: 10px; font-size: 14px }
+.entry button { color: #57667c; font-size: 21px }
+.entry button:hover { color: #963223; background: #fff5f1 }
+.create-round [role=alert] { margin-top: 14px }
+.roster-list { margin: 18px 0; font-size: 14px }
+.roster-list > div { padding: 12px; border-bottom: 1px solid var(--rule) }
+.roster-list > div:first-child { background: #f2f5fb }
+.roster-panel h2 { margin-bottom: 10px }
+.roster-panel summary { cursor: pointer; font-weight: 600; font-size: 14px }
+.invite { margin: 20px 0; padding: 16px; border-radius: 8px; background: #f2f5fb }
+.invite .heading { margin-top: 10px }
+.invite a { font-size: 14px; flex: 1 1 250px }
+.invite button { background: white }
+@media (max-width: 580px) {
+  .dates { grid-template-columns: minmax(0, 1fr) }
+  .entry { gap: 6px }
+  .rounds .heading { gap: 6px }
+  .rounds .primary { padding-inline: 8px }
+}
+.round-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 }
+.round-filters button { border: 0; color: var(--muted); min-height: 36px }
+.round-filters [aria-pressed=true] { background: #e9efff; color: var(--blue) }
+
+.notices li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule);
+}
+.notices strong::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--blue); margin-right: 8px; vertical-align: 2px;
+}
+.notices p { margin-top: 3px }
+.timeline { margin-top: 10px; font-size: 14px }
+.timeline summary { color: var(--blue); cursor: pointer; font-weight: 600; padding-block: 6px }
+.timeline ol { border-left: 2px solid var(--rule); margin: 8px 0 0 4px; padding-left: 14px }
+.timeline li { position: relative; font-weight: 600 }
+.timeline li + li { margin-top: 12px }
+.timeline li::before {
+  position: absolute; left: -19px; top: 6px; content: "";
+  width: 8px; height: 8px; border-radius: 50%; background: #697d99;
+}
+.timeline time { display: block; color: var(--muted); font-weight: 400; font-size: 13px }
+.create-round select, .create-round textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 9px 10px; font-size: 16px;
+  font-weight: 400; border: 1px solid #afbbcc; border-radius: 6px; background: white;
+}
+.create-round select { height: 44px }
+.create-round textarea { resize: vertical }
+.round-context p:first-child { font-weight: 600 }
+.round-instructions { white-space: pre-wrap; margin-top: 6px }
+.participant .round-context, .roster-panel .round-context { margin-bottom: 16px }
+
+.topbar:has(.account-nav) { flex-wrap: wrap; gap: 12px 32px }
+.account-nav { margin-right: auto; gap: 24px }
+.account-nav a { border-bottom: 2px solid transparent }
+.account-nav [aria-current] { border-bottom-color: currentColor; color: var(--blue) }
+.sign-out { border-color: var(--rule); color: var(--muted); min-height: 42px }
+.round-back { display: inline-block; font-size: 14px; font-weight: 600 }
+.rounds > .heading + p { margin-top: 10px }
+@media (max-width: 740px) {
+  .topbar:has(.account-nav) { row-gap: 6px }
+  .topbar .account-nav { order: 3; flex-basis: 100%; gap: 0; justify-content: space-between }
+  .account-nav a { padding: 12px 4px }
+  header:has(.account-nav) { padding-bottom: 0 }
+}
+.organizations li, .organizations > form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule) }
+.organizations details { margin-top: 8px }
+.organizations summary, .organizations a { color: var(--blue); font-size: 14px; font-weight: 600; cursor: pointer }
+.organizations summary { padding: 10px 0 }
+.organizations fieldset { border: 0; margin: 0; padding: 0 }
+.organizations .create-round > button, .organizations fieldset > * + *, .organizations > p { margin-top: 12px }
+.create-round > p:first-child { margin-bottom: 14px }
+.section-picker { margin-bottom: 16px }
+.access-history { overflow-wrap: anywhere }
+.access-history ol { padding: 0; list-style: none }
+.access-history button { margin: 12px 8px 0 0 }
+.access-history li p { margin-top: 4px; font-size: 14px }
+.slot-time { display: block; font-weight: 400; margin-top: 4px; font-size: 14px; line-height: 1.45 }
+.weekly-agenda .heading, .week-nav { flex-wrap: wrap; gap: 8px }
+.weekly-agenda select { max-width: 100%; width: auto }
+.week-nav { display: flex; align-items: center; margin: 16px 0; font-size: 14px }
+.week-nav button { padding: 8px 10px }
+.weekly-agenda article { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 14px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere }
+.weekly-agenda article a { font-weight: 600; color: var(--blue) }
+.weekly-agenda .overlap { color: #963223; margin-top: 6px }
+.slot-fields { margin-bottom: 20px }
+.slot-fields input { min-width: 0 }
+@media (max-width: 580px) { .slot-fields .dates { grid-template-columns: 1fr } }
+.account .slot-toggle { display: flex; align-items: center; gap: 8px; margin: 14px 0 }
+.account .slot-toggle input { width: 18px; height: 18px }
+.create-steps { display: flex; gap: 16px; list-style: none; padding: 0; margin: 0 0 20px; color: var(--muted); font-size: 14px }
+.create-steps li { padding-bottom: 8px; border-bottom: 2px solid var(--rule) }
+.create-steps [aria-current] { border-color: var(--blue); color: var(--blue); font-weight: 600 }
+.create-round h2:focus, .roster-panel h2:focus { outline: none }
+.templates { margin-block: 14px; font-size: 14px }
+.templates summary { color: var(--blue); padding: 8px 0; font-weight: 600; cursor: pointer }
+.template-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 12px; border-bottom: 1px solid var(--rule) }
+.template-row > div { margin-right: auto; min-width: 0; overflow-wrap: anywhere }
+.changes { margin-block: 16px; border-left: 3px solid var(--blue); padding-left: 12px; overflow-wrap: anywhere }
+.changes li { margin-top: 6px }
+@media (max-width: 440px) { .create-steps { gap: 10px; font-size: 13px } }
+.calendar-export { margin-top: 14px; font-size: 14px }
+.calendar-export summary, .calendar-export a { color: var(--blue); font-weight: 600; cursor: pointer }
+.calendar-export p { margin: 12px 0; line-height: 1.5 }
+.key-row, .key-secret { padding: 12px 0; margin-top: 10px; border-top: 1px solid var(--rule) }
+.key-secret input { display: block; box-sizing: border-box; width: 100%; padding: 10px; margin-top: 8px; font: 14px monospace; background: #f2f5fb }
+.key-row button { max-width: 100%; height: auto; white-space: normal; padding: 9px }
+.key-secret label { display: block; height: auto }
+.key-secret input { height: auto; cursor: text }
+.exchange-nav { display: flex; flex-wrap: wrap; gap: 0 24px; border-bottom: 1px solid var(--rule) }
+.exchange-nav a {
+  display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted);
+  font-size: 15px; font-weight: 600; border-bottom: 3px solid transparent;
+}
+.exchange-nav a:hover, .exchange-nav a[aria-current] { color: var(--blue); border-color: currentColor }
+.exchange-nav span { font-size: 13px; font-variant-numeric: tabular-nums }
+.exchange-list li > div { flex: 1 1 300px; min-width: 0 }
+.exchange-list .exchange-action { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600 }
+.exchange-list .slot-change { font-size: 19px; color: #142333; font-variant-numeric: tabular-nums }
+.exchange-list .slot-change span { margin-inline: 6px; color: var(--muted) }
+@media (max-width: 480px) {
+  .exchange-nav { justify-content: space-between; gap: 0 6px }
+  .exchange-nav a { font-size: 13px; gap: 3px }
+  .exchange-nav span { font-size: 12px }
+  .exchange-list > ul > li { gap: 2px }
+}
+
+.create-steps li { flex: 1; border-bottom-width: 3px }
+.request-window { background: #f2f5fb; padding: 16px; border-radius: 9px; margin-top: 20px }
+.request-window h3 { font-size: 16px }
+.request-window p { font-size: 14px; margin-top: 6px }
+.request-window [role=status] { color: #21458f; font-weight: 600 }
+.request-window .dates { margin-top: 12px }
+@media (max-width: 440px) {
+  .create-steps li { flex: auto }
+  .request-window { padding: 12px }
+}
+.create-round #objective-help { color: var(--muted); margin: 8px 0 16px; font-size: 14px; line-height: 1.5 }
