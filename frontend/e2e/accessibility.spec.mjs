@@ -36,6 +36,7 @@ test("keyboard navigation and accessibility checks on narrow and wide screens", 
     await check("/", page.getByRole("heading", { name: "How it works" }))
     await check("/demo", page.getByText("6 of 6 proposed"))
     await check("/demo/participant", page.getByRole("button", { name: "Find my swap" }))
+    await check("/privacy", page.getByRole("heading", { name: "Privacy" }))
     await check("/no-such-page", page.getByRole("heading", { name: "Page not found" }))
   }
   if (process.env.SLOT_TEST_SESSIONS) {

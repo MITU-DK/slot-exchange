@@ -1264,3 +1264,19 @@ test("organizer imports 200 seats and checks the last assignment", async ({ page
   await page.getByLabel("Find roster ID or slot").fill("student-199")
   await expect(page.getByText("seat-199", { exact: true })).toBeVisible()
 })
+
+test("a signed-in visitor tries the live sample round and confirms a three-way swap", async ({ page, baseURL }) => {
+  test.skip(!process.env.SLOT_TEST_SESSIONS, "Requires disposable identities")
+  const sessions = JSON.parse(process.env.SLOT_TEST_SESSIONS)
+  await page.context().addCookies([{
+    name: "__Host-slot-session", value: sessions.F, url: baseURL + "/",
+    secure: true, httpOnly: true, sameSite: "Strict",
+  }])
+  await page.goto("/account")
+  await page.getByRole("button", { name: "Try a live sample round" }).click()
+  await expect(page).toHaveURL(/\/rounds\/[0-9a-f-]{36}$/)
+  await expect(page.getByText("Accept exchange")).toBeVisible()
+  await page.getByText("Accept exchange").click()
+  await page.getByRole("button", { name: "Confirm acceptance" }).click()
+  await expect(page.getByText(/Exchange confirmed/)).toBeVisible()
+})

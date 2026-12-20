@@ -1,3 +1,4 @@
+import { Privacy } from "./Privacy"
 import { Header } from "./Header"
 import { createRoot } from "react-dom/client"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
@@ -18,6 +19,7 @@ const privatePage = creating || path === "/account" || !!round || section !== "r
 
 function page() {
   if (path === "/") return { title: "Campus slot swaps", content: <Home /> }
+  if (path === "/privacy") return { title: "Privacy", content: <Privacy /> }
   if (path === "/demo/participant") return { title: "Participant demo", content: <ParticipantDemo /> }
   if (path === "/demo") return { title: "Interactive demo", content: <Demo /> }
   if (privatePage) return {
