@@ -1,3 +1,4 @@
+import { JoinSeat } from "./JoinSeat"
 import type { GoogleOAuth } from "./googleCalendar"
 import { InvitationInbox } from "./Invitations"
 import { Organizations, OrganizationRound } from "./Organizations"
@@ -74,7 +75,7 @@ function SignIn({ session, invited, onSignedIn }: {
   </section>
 }
 
-type AccountProps = { section: RoundView | "invitations" | "profile"; roundId?: string; manage: boolean; creating: boolean }
+type AccountProps = { section: RoundView | "invitations" | "profile"; roundId?: string; manage: boolean; creating: boolean; joining?: boolean }
 
 export function Account(props: AccountProps) {
   const cache = useQueryClient()
@@ -99,7 +100,7 @@ export function Account(props: AccountProps) {
   return <SessionView key={generation} {...props} notify={() => channel.current?.postMessage("changed")} />
 }
 
-function SessionView({ section, roundId, manage, creating, notify }: AccountProps & { notify: () => void }) {
+function SessionView({ section, roundId, manage, creating, joining, notify }: AccountProps & { notify: () => void }) {
   const cache = useQueryClient()
   const session = useQuery({
     queryKey: ["session"], retry: false, gcTime: 0, refetchOnWindowFocus: false,
@@ -115,7 +116,7 @@ function SessionView({ section, roundId, manage, creating, notify }: AccountProp
   })
   const organization = new URLSearchParams(window.location.search).get("organization")
   const signedIn = session.isSuccess && "subject" in session.data
-  const overview = signedIn && !creating && !roundId && section === "rounds"
+  const overview = signedIn && !creating && !joining && !roundId && section === "rounds"
   const fromInvite = roundId && !manage && new URLSearchParams(window.location.search).get("from") === "invitations"
   const origin = roundId && !manage ? exchangeView(new URLSearchParams(window.location.search).get("from")) : null
   const current = fromInvite ? "invitations" : section === "profile" || section === "invitations" ? section : "rounds"
@@ -146,11 +147,11 @@ function SessionView({ section, roundId, manage, creating, notify }: AccountProp
           <h1>My rounds</h1>
           {session.data.can_create && <a className="primary" href="/rounds/new"><span aria-hidden="true">+</span>New round</a>}
         </div>}
-        {!manage && !overview && !roundId && <h1>{creating ? "New round" :
+        {!manage && !overview && !roundId && !joining && <h1>{creating ? "New round" :
           section === "profile" ? "Your account" : section === "invitations" ? "Invitations" : viewTitles[section]}</h1>}
         {section === "invitations" && <InvitationInbox email={session.data.workspace_email} />}
         {logout.error && <p role="alert">{logout.error.message}</p>}
-        {creating && organization !== null ? <OrganizationRound id={organization} subject={session.data.subject} /> :
+        {joining ? <JoinSeat /> : creating && organization !== null ? <OrganizationRound id={organization} subject={session.data.subject} /> :
           creating ? session.data.can_create ? <CreateRound key={session.data.subject} subject={session.data.subject} /> :
           <p role="alert">This account cannot create rounds. <a href="/account">Return to your account</a></p> :
           manage && roundId ? <ManageRound id={roundId} /> : roundId ? <MyRound key={session.data.subject} subject={session.data.subject} id={roundId} /> :

@@ -15,7 +15,8 @@ const path = window.location.pathname.replace(/\/+$/, "") || "/"
 const round = path.match(/^\/rounds\/([a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12})(\/manage)?$/i)
 const creating = path === "/rounds/new"
 const section = exchangeView(path) ?? (path === "/invitations" ? "invitations" : path === "/account/profile" ? "profile" : "rounds")
-const privatePage = creating || path === "/account" || !!round || section !== "rounds"
+const joining = path === "/join"
+const privatePage = creating || joining || path === "/account" || !!round || section !== "rounds"
 
 function page() {
   if (path === "/") return { title: "Campus slot swaps", content: <Home /> }
@@ -23,8 +24,8 @@ function page() {
   if (path === "/demo/participant") return { title: "Participant demo", content: <ParticipantDemo /> }
   if (path === "/demo") return { title: "Interactive demo", content: <Demo /> }
   if (privatePage) return {
-    title: creating ? "New round" : round ? round[2] ? "Manage round" : "Your round" : section === "invitations" ? "Invitations" : section === "profile" ? "Account" : viewTitles[section],
-    content: <Account section={section} creating={creating} roundId={round?.[1]} manage={!!round?.[2]} />,
+    title: joining ? "Join a round" : creating ? "New round" : round ? round[2] ? "Manage round" : "Your round" : section === "invitations" ? "Invitations" : section === "profile" ? "Account" : viewTitles[section],
+    content: <Account section={section} joining={joining} creating={creating} roundId={round?.[1]} manage={!!round?.[2]} />,
   }
   return { title: "Page not found", content: <main id="main-content" tabIndex={-1} className="wrap account">
     <h1>Page not found</h1>

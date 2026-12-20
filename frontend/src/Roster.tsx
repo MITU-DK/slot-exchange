@@ -1,3 +1,4 @@
+import { JoinLinks } from "./JoinLinks"
 import { SlotTime, type Interval } from "./Timetable"
 import { RoundContext, type RoundDetails } from "./RoundContext"
 import { useState } from "react"
@@ -115,6 +116,8 @@ export function RoundRoster({ id, data }: { id: string; data: Progress }) {
     </dl>
     </>}
     {(!data.staff_role || data.staff_role === "owner") && data.phase !== "cancelled" && !data.finalized && data.publication_window !== "expired" && <Invitation id={id} />}
+    {(!data.staff_role || data.staff_role === "owner") && data.phase === "open" && data.publication_window !== "expired" && data.assignments.length > 0 &&
+      <JoinLinks id={id} owners={data.assignments.map(row => row.owner)} />}
     <details>
       <summary>{data.finalized ? "View final assignments" : `View roster (${data.assignments.length})`}</summary>
       <input type="search" aria-label="Find roster ID or slot" placeholder="Find roster ID or slot"

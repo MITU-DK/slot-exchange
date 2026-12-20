@@ -1280,3 +1280,30 @@ test("a signed-in visitor tries the live sample round and confirms a three-way s
   await page.getByRole("button", { name: "Confirm acceptance" }).click()
   await expect(page.getByText(/Exchange confirmed/)).toBeVisible()
 })
+
+test("a student claims a placeholder seat from an organizer's single-use join link", async ({ page, browser, baseURL }) => {
+  test.skip(!process.env.SLOT_TEST_SESSIONS, "Requires disposable identities")
+  const sessions = JSON.parse(process.env.SLOT_TEST_SESSIONS)
+  const cookie = who => ({
+    name: "__Host-slot-session", value: sessions[who], url: baseURL + "/",
+    secure: true, httpOnly: true, sameSite: "Strict",
+  })
+  const club = { headers: { Cookie: "__Host-slot-session=" + sessions.club } }
+  const created = await page.request.post("/api/rounds", { ...club, data: {
+    title: "Join link round", organizer: "club", time_zone: "UTC",
+    request_cutoff: "2036-01-01T09:00:00Z", proposal_expiry: "2036-01-01T12:00:00Z",
+    assignments: [{ owner: "seat-one", slot: "Morning" }, { owner: "seat-two", slot: "Noon" }],
+  } })
+  expect(created.status()).toBe(201)
+  const { round_id } = await created.json()
+  const made = await page.request.post(`/api/rounds/${round_id}/join-links`, { ...club, data: { owner: "seat-one" } })
+  expect(made.status()).toBe(201)
+  const { code } = await made.json()
+  await page.context().addCookies([cookie("F")])
+  await page.goto("/join#" + code)
+  await page.getByRole("button", { name: "Claim my slot" }).click()
+  await expect(page).toHaveURL(new RegExp("/rounds/" + round_id + "$"))
+  await expect(page.getByText(/Your current slot · Morning/)).toBeVisible()
+  const again = await page.request.post("/api/rounds/join", { data: { code } })
+  expect(again.status()).toBe(409)
+})
