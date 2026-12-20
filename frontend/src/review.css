@@ -40,6 +40,8 @@
 .review .participation strong { color: #a3f1d8; display: block; font-size: 28px }
 .review .participation progress { accent-color: #a3f1d8 }
 .participation p { margin-top: 10px }
+/* The global p colour is grey, which is unreadable on the navy box. */
+.review .participation p { color: inherit }
 .review .plan-changes { margin-top: 4px; border-bottom: 1px solid var(--rule) }
 .plan-changes summary { color: var(--blue); font-weight: 600 }
 .plan-changes table { table-layout: fixed; width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px }

@@ -2,6 +2,7 @@
 .account .heading:first-child { margin: 0 }
 .account h1 { font-size: clamp(26px, 5vw, 34px) }
 .account .heading { gap: 10px }
+.account p a { text-decoration: underline } /* a link inside a sentence must not rely on colour alone */
 .account .login-panel { max-width: 490px; margin: 5vh auto; padding: 32px }
 .login-panel > * + * { margin-top: 20px }
 .login-panel a, .first-round a { display: inline-block; font-size: 14px }

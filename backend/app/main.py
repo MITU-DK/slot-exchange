@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 from pydantic import BaseModel
 
-from . import analytics, auth, calendar, health, history, integrations, invitations, jobs, live, market, organizations, preferences, publication, readiness, simulation, spreadsheet, templates, votes, waitlist, webhooks
+from . import analytics, auth, calendar, health, history, integrations, invitations, jobs, live, market, organizations, preferences, publication, readiness, sample, simulation, spreadsheet, templates, votes, waitlist, webhooks
 from .planner import Plan, compare_plans
 from .rounds import Participant
 from .telemetry import TraceRequests
@@ -36,6 +36,7 @@ app.include_router(templates.router)
 app.include_router(spreadsheet.router)
 app.include_router(history.router)
 app.include_router(invitations.router)
+app.include_router(sample.router)
 app.include_router(preferences.router)
 app.include_router(publication.router)
 app.include_router(votes.router)

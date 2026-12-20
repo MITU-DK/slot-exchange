@@ -1,5 +1,6 @@
 import { LiveUpdates } from "./LiveUpdates"
 import { CalendarExport } from "./CalendarExport"
+import { SampleRound } from "./SampleRound"
 import { Timetable, type Interval } from "./Timetable"
 import { RoundContext, type RoundDetails } from "./RoundContext"
 import { useState } from "react"
@@ -319,6 +320,7 @@ export function MyRounds({ subject, canCreate, view }: { subject: string; canCre
             </div>}
       </section>
       <div className="dashboard-side">
+        {rounds.isSuccess && <SampleRound />}
         {rounds.isSuccess && <Timetable rounds={all} />}
         {rounds.isSuccess && <CalendarExport />}
         {notices.length > 0 && <section className="panel notices" aria-labelledby="notices-title">

@@ -36,6 +36,7 @@ test("keyboard navigation and accessibility checks on narrow and wide screens", 
     await check("/", page.getByRole("heading", { name: "How it works" }))
     await check("/demo", page.getByText("6 of 6 proposed"))
     await check("/demo/participant", page.getByRole("button", { name: "Find my swap" }))
+    await check("/no-such-page", page.getByRole("heading", { name: "Page not found" }))
   }
   if (process.env.SLOT_TEST_SESSIONS) {
     const sessions = JSON.parse(process.env.SLOT_TEST_SESSIONS)
@@ -126,6 +127,29 @@ test("organizer can review a 200-seat plan and leave both confirmations by keybo
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
   expect(writes).toEqual([])
+})
+
+test("organizer page passes the accessibility checks while choices are collected", async ({ page }) => {
+  const path = "/rounds/00000000-0000-0000-0000-000000000003"
+  await page.routeWebSocket("**/events/status", () => {})
+  await page.route("**/api/**", route => {
+    const url = new URL(route.request().url()).pathname
+    if (url === "/api/auth/session") return route.fulfill({ json: { subject: "club", can_create: true } })
+    if (url.endsWith("/status")) return route.fulfill({ json: {
+      title: "Placement interviews", phase: "open", publication_window: "collecting", participating: 6,
+      projected_people: 6, projected_upper_bound: 6,
+      assignments: ["S1", "S2", "S3", "S4", "S5", "S6"].map((slot, i) => ({ slot, owner: "student-" + i })),
+      time_zone: "UTC", request_cutoff: "2035-06-01T09:00Z", proposal_expiry: "2035-06-01T12:00Z",
+      exchanges: [], finalized: false,
+    } })
+    return route.fulfill({ json: [] })
+  })
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 820 })
+    await page.goto(path + "/manage")
+    await expect(page.getByText("6 of 6 could swap with the current choices.")).toBeVisible()
+    expect(await violations(page), "width " + width).toEqual([])
+  }
 })
 
 test("student keeps ranked choices and retries a vote by keyboard after service errors", async ({ page }) => {
