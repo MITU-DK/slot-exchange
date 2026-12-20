@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="408" viewBox="0 0 1120 408" role="img" aria-labelledby="title desc">
+  <title id="title">Slot Exchange architecture</title>
+  <desc id="desc">React connects through Nginx to FastAPI over HTTPS and WebSockets. FastAPI and the background worker share a Python matching engine and PostgreSQL. PostgreSQL notifies the API of changes.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#92b5e9"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="408" rx="16" fill="#102440"/>
+  <g stroke="#92b5e9" stroke-width="2.2" fill="none" marker-start="url(#tip)" marker-end="url(#tip)">
+    <path d="M228 90H295"/>
+    <path d="M470 90H537"/>
+    <path d="M760 90H863"/>
+    <path d="M649 142V266"/>
+    <path d="M977 142V266"/>
+    <path d="M760 318H863"/>
+  </g>
+  <g fill="#f4f8ff">
+    <rect x="32" y="42" width="192" height="96" rx="10"/>
+    <rect x="299" y="42" width="167" height="96" rx="10"/>
+    <rect x="541" y="42" width="215" height="96" rx="10"/>
+    <rect x="867" y="42" width="221" height="96" rx="10" fill="#95efd4"/>
+    <rect x="867" y="270" width="221" height="96" rx="10"/>
+    <rect x="541" y="270" width="215" height="96" rx="10" fill="#bed6ff"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#102440">
+    <g font-size="22" font-weight="bold">
+      <text x="128" y="86">React</text>
+      <text x="382" y="86">Nginx</text>
+      <text x="649" y="86">FastAPI</text>
+      <text x="977" y="86">Matching engine</text>
+      <text x="649" y="314">PostgreSQL</text>
+      <text x="977" y="314">Worker</text>
+    </g>
+    <g font-size="17">
+      <text x="128" y="112">TypeScript client</text>
+      <text x="382" y="112">Reverse proxy</text>
+      <text x="649" y="112">Rounds and votes</text>
+      <text x="977" y="112">Python planner</text>
+      <text x="649" y="340">Assignments and votes</text>
+      <text x="977" y="340">Expiry and notifications</text>
+    </g>
+    <g fill="#d5e5ff" font-size="17">
+      <text x="812" y="73">Plans</text>
+      <text x="667" y="198" text-anchor="start">Transactions</text>
+      <text x="667" y="222" text-anchor="start">LISTEN / NOTIFY</text>
+      <text x="960" y="198" text-anchor="end">Scheduled</text>
+      <text x="960" y="222" text-anchor="end">plans</text>
+      <text x="812" y="302">Jobs</text>
+    </g>
+    <g text-anchor="start">
+      <text x="34" y="208" font-size="17" font-weight="bold" fill="#95efd4">HTTPS + WebSockets</text>
+      <text x="34" y="244" font-size="19" fill="#f4f8ff">Students submit choices and vote over HTTPS.</text>
+      <text x="34" y="274" font-size="19" fill="#f4f8ff">When a round changes, the API signals open</text>
+      <text x="34" y="304" font-size="19" fill="#f4f8ff">screens to refresh over WebSockets.</text>
+    </g>
+  </g>
+</svg>
