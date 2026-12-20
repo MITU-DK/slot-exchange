@@ -1,0 +1,14 @@
+{
+  "organizer": "club-demo",
+  "time_zone": "Asia/Kolkata",
+  "request_cutoff": "2030-01-01T09:00:00Z",
+  "proposal_expiry": "2030-01-01T10:00:00Z",
+  "assignments": [
+    {"owner": "A", "slot": "S1"},
+    {"owner": "B", "slot": "S2"},
+    {"owner": "C", "slot": "S3"},
+    {"owner": "D", "slot": "S4"},
+    {"owner": "E", "slot": "S5"},
+    {"owner": "F", "slot": "S6"}
+  ]
+}

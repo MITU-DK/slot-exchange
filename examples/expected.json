@@ -1,0 +1,7 @@
+{
+  "pairs_first": {"cycles": [["A","B"]], "proposed_people": 2},
+  "best": {"cycles": [["A","C","D"],["B","E","F"]], "proposed_people": 6},
+  "before_votes": {"A":"S1","B":"S2","C":"S3","D":"S4","E":"S5","F":"S6"},
+  "all_accept": {"A":"S3","B":"S5","C":"S4","D":"S1","E":"S6","F":"S2"},
+  "D_declines_all_others_accept": {"A":"S1","B":"S5","C":"S3","D":"S4","E":"S6","F":"S2"}
+}

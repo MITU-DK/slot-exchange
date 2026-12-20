@@ -1,0 +1,10 @@
+{
+  "participants": [
+    {"owner": "A", "slot": "S1", "accepts": ["S2", "S3"]},
+    {"owner": "B", "slot": "S2", "accepts": ["S1", "S5"]},
+    {"owner": "C", "slot": "S3", "accepts": ["S4"]},
+    {"owner": "D", "slot": "S4", "accepts": ["S1"]},
+    {"owner": "E", "slot": "S5", "accepts": ["S6"]},
+    {"owner": "F", "slot": "S6", "accepts": ["S2"]}
+  ]
+}
