@@ -1,0 +1,21 @@
+# Added on top of compose.yaml on a public server; .env names both files in COMPOSE_FILE.
+# Another site's Caddy already owns ports 80 and 443 on this machine, so Slot Exchange publishes nothing new.
+# Its web container also joins Caddy's network, where Caddy reaches it as "slot-web".
+services:
+  db:
+    restart: unless-stopped
+  api:
+    restart: unless-stopped
+  worker:
+    restart: unless-stopped
+  web:
+    restart: unless-stopped
+    networks:
+      default: {}
+      edge:
+        aliases: [slot-web]
+
+networks:
+  edge:
+    external: true
+    name: ${EDGE_NETWORK:-quizmat_default}
