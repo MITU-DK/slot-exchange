@@ -236,9 +236,12 @@ PERSONAL = text("""
            (SELECT json_object_agg(s.slot, json_build_object('starts_at', s.starts_at, 'ends_at', s.ends_at,
                     'extra', extra_meetings(s.round_id, s.slot)))
             FROM slots s WHERE s.round_id = r.id AND s.starts_at IS NOT NULL) AS times,
-           ARRAY(SELECT s.slot FROM slots s
-                 WHERE s.round_id = r.id AND s.slot <> a.slot AND slot_conflicts(r.id, a.owner, s.slot)
-                 ORDER BY s.slot) AS conflicts,
+           -- slot_conflicts compares against the student's other rounds. Skip its per-slot calls when there are none.
+           CASE WHEN EXISTS (SELECT FROM assignments other WHERE other.owner = a.owner AND other.round_id <> r.id)
+                THEN ARRAY(SELECT s.slot FROM slots s
+                           WHERE s.round_id = r.id AND s.slot <> a.slot AND slot_conflicts(r.id, a.owner, s.slot)
+                           ORDER BY s.slot)
+                ELSE ARRAY[]::text[] END AS conflicts,
            ARRAY(SELECT s.slot FROM slots s
                  WHERE s.round_id = r.id AND s.slot <> a.slot
                    AND (s.session_name IS NULL OR s.session_name IS DISTINCT FROM current_seat.session_name)
