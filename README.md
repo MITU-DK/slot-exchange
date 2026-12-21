@@ -4,7 +4,7 @@
 
 **Live rounds support up to 200 participants. Exact what-if comparisons support up to 18.** Larger rounds use bounded search and report an upper bound on coverage.
 
-**Live:** [slotexchange.duckdns.org](https://slotexchange.duckdns.org). The [demo](https://slotexchange.duckdns.org/demo) needs no sign-in. Rounds need a Google account that the organizer has allowed.
+**Live:** [slotexchange.duckdns.org](https://slotexchange.duckdns.org). The [demo](https://slotexchange.duckdns.org/demo) needs no sign-in. After signing in with Google, **Try a live sample round** lets anyone run a full exchange on synthetic data. Creating real rounds needs an organizer the server allows.
 
 [Quick start](#quick-start) · [Matching](#how-matching-works) · [Architecture](#architecture) · [API](#api-example) · [Deploy](#deploy) · [Tests and benchmarks](#tests-and-benchmarks)
 
@@ -14,7 +14,7 @@
 
 ## What happens in a round
 
-1. **Create a round.** The organizer imports a CSV or Excel roster, sets two deadlines and chooses a matching priority.
+1. **Create a round.** The organizer imports a CSV or Excel roster, sets two deadlines and chooses a matching priority. Before the round freezes, the organizer can make a single-use join link for each seat, so a student claims their own slot by signing in.
 2. **Collect preferences.** Students can rank acceptable times, request direct swaps only or opt out. In team rounds, teammates move together.
 3. **Review and publish.** The organizer traces proposed moves, compares them with a pairs-first plan and obtains faculty approval when required.
 4. **Confirm each exchange.** Slots change only if the whole group accepts before the deadline. A decline or timeout preserves the original assignments. A waitlist replacement requires a fresh vote.
@@ -87,11 +87,12 @@ For example, 173 offers with an upper bound of 176 means **at most three more pe
 | [Web client](frontend/src) | React 19, TypeScript, Vite and TanStack Query |
 | [API and worker](backend/app) | Python 3.12, FastAPI, SQLAlchemy and Psycopg |
 | [Storage and migrations](backend/migrations) | PostgreSQL 16 and Alembic |
-| [Runtime](compose.yaml) | Docker Compose and Nginx for HTTPS and WebSockets |
+| [Runtime](compose.yaml) | Docker Compose and Nginx for HTTPS and WebSockets. The API runs two uvicorn workers on uvloop and httptools. |
 
 ### Correctness under concurrency
 
 - **A plan can go stale while the solver runs.** [Publication](backend/app/publication.py) computes outside the round lock, then checks the version and inputs before saving. A stale result cannot overwrite a newer round.
+- **Students can save at the same time.** Saving choices takes a shared lock on the round and an exclusive lock on the student's own seat, so 200 students do not queue behind each other. A freeze waits for saves that are running, and a save that arrives after the freeze is refused. The database [pool](backend/app/preferences.py) is split between workers so together they stay under PostgreSQL's default limit of 100 connections.
 - **The final vote can race with expiry.** Each [vote](backend/app/votes.py) uses a short transaction. The database checks the deadline and ownership before rotating the entire group atomically. No lock stays open while students decide.
 - **An open screen needs fresh data.** PostgreSQL [LISTEN/NOTIFY](backend/app/signals.py) wakes the relevant [WebSocket connections](backend/app/live.py). The API reloads authorized views. Polling takes over if the listener disconnects.
 
@@ -141,7 +142,7 @@ The live site runs on one small AWS server, next to another project. That server
 | [`backup.sh`](deploy/aws/backup.sh) | A checked `pg_dump` that keeps the newest 14 copies. |
 | [`update.sh`](deploy/aws/update.sh) | Backup, pull, build, migrate, restart, then wait for `/api/ready`. |
 
-The whole stack used about 260 MB of memory on a laptop with an empty database, idle and after 400 requests. That is not a production load test.
+With one API process, the whole stack used about 260 MB of memory on a laptop with an empty database, idle and after 400 requests. The API now starts two workers by default, and memory has not been measured again. That is not a production load test.
 
 ## Tests and benchmarks
 
@@ -152,6 +153,18 @@ The whole stack used about 260 MB of memory on a laptop with an empty database, 
 | [Two tabs submit the final vote](backend/integration/test_concurrent_votes.py) | Retrying cannot apply the same rotation twice. A timely final vote can complete while the expiry worker runs. |
 | [200 students save at once](backend/integration/test_deadline_rush.py) | All 200 requests succeed despite a simulated organizer action holding the round lock for four seconds. |
 | [Server stops during voting](backend/integration/test_scale_live.py) | After restart, retries and a waitlist replacement, 200 slots remain distinct. The test checks 99 confirmed groups and one declined proposal. |
+
+**Load test, one 200-student round.** 200 simulated students save choices at once, then vote at once, with k6 against the real API and PostgreSQL. Every run finished with no failed request, all 200 students on a new distinct slot and 100 confirmed groups. Medians of three runs:
+
+| At the same moment | One process, before the lock and server changes | Two workers, now |
+| --- | --- | --- |
+| 200 students save choices | 52 req/s, p95 3.65 s | 185 req/s, p95 1.01 s |
+| 200 students cast the final vote | 183 req/s, p95 1.04 s | 269 req/s, p95 0.68 s |
+| 200 students open their own page | 221 req/s, p95 0.99 s | 409 req/s, p95 0.60 s |
+
+Planning a 200-seat round took about 55 ms and publishing about 45 ms. Voting is limited by one lock per round on purpose: it makes a whole exchange commit all or nothing. This was measured on one Linux laptop with a PostgreSQL container, plain HTTP and synthetic data. The load scripts are not part of this repository.
+
+**Matching quality.** On 600 random rosters of 12 and 18 people, the exact planner gave offers to 6% to 34% more students than a greedy plan, depending on how choices were spread.
 
 Run the [release checks](deploy/verify.sh) with Node.js 24 and Docker. They create a disposable Compose project for PostgreSQL integration tests, Playwright browser flows and backup recovery. The [CI workflow](.github/workflows/ci.yml) also runs backend and frontend tests.
 
