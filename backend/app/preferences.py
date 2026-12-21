@@ -18,15 +18,24 @@ router = APIRouter(prefix="/rounds")
 User = Annotated[str, Depends(current_user)]
 
 
+def pool_limits(workers: int) -> tuple[int, int]:
+    """(pool_size, max_overflow) for one worker process.
+
+    FastAPI serves sync handlers on 40 threads, so one worker may use 40 connections without queueing.
+    Several workers share PostgreSQL's default limit of 100, so together they stay at or under 80.
+    """
+    each = max(2, min(40, 80 // max(1, workers)))
+    return each // 2, each - each // 2
+
+
 @lru_cache
 def database() -> Engine:
     url = os.getenv("DATABASE_URL")
     if not url:
         raise HTTPException(503, "Round storage is not configured")
-    # FastAPI serves sync handlers on 40 threads. Matching that, 40 simultaneous requests
-    # never queue for a connection; PostgreSQL's default of 100 still leaves room for workers.
+    size, overflow = pool_limits(int(os.getenv("WEB_CONCURRENCY", "1")))  # uvicorn also reads WEB_CONCURRENCY
     return create_engine(url, hide_parameters=True, pool_pre_ping=True, pool_timeout=3,
-                         pool_size=20, max_overflow=20, connect_args={"connect_timeout": 3})
+                         pool_size=size, max_overflow=overflow, connect_args={"connect_timeout": 3})
 
 
 @router.post("/meetings")
@@ -256,11 +265,15 @@ PERSONAL = text("""
     WHERE a.round_id = :rid AND a.owner = :owner AND organization_access(r.organization_id, :owner, false)
 """)
 
+# A shared lock keeps a freeze (which takes FOR UPDATE) out while any save is running, but lets
+# different students save at the same time.
 LOCK = text("""
     SELECT r.id FROM rounds r JOIN assignments a ON a.round_id = r.id
     WHERE r.id = :rid AND a.owner = :owner
-      AND organization_access(r.organization_id, :owner, false) FOR UPDATE OF r
+      AND organization_access(r.organization_id, :owner, false) FOR SHARE OF r
 """)
+# Two saves by the same student must not interleave their delete and insert.
+LOCK_SEAT = text("SELECT 1 FROM assignments WHERE round_id = :rid AND owner = :owner FOR UPDATE")
 CLEAR = text("DELETE FROM preferences WHERE round_id = :rid AND owner = :owner")
 ADD_DIRECT = text("""
     INSERT INTO preferences (round_id, owner, slot, priority, pair_only)
@@ -339,6 +352,7 @@ def save_preferences(round_id: UUID, choices: Choices, owner: User) -> None:
                     raise HTTPException(422, "Seats in one session must have the same rank")
         if targets.intersection(row.get("conflicts", [])):
             raise HTTPException(409, "A selected slot overlaps another assignment. Review your choices.")
+        connection.execute(LOCK_SEAT, params)
         connection.execute(CLEAR, params)
         if choices.pair_only and choices.accepts:
             connection.execute(ADD_DIRECT, [dict(params, slot=slot, priority=choices.ranks.get(slot))

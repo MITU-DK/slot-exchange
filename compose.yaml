@@ -38,6 +38,7 @@ services:
       SESSION_SECRET: ${SESSION_SECRET:?Set a random session secret}
       AUTH_MODE: ${AUTH_MODE:-auto}
       UVICORN_ROOT_PATH: /api
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}  # uvicorn worker processes; the database pool splits its connections between them
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       CALENDAR_CLIENT_ID: ${CALENDAR_CLIENT_ID:-}
       WEBHOOK_ORG: ${WEBHOOK_ORG:-}
